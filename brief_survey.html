@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бриф на разработку корпоративного сайта</title>
+<style>
+  :root{
+    --primary:#2b5aed; --primary-dark:#1e46c8; --bg:#f4f6fb; --card:#ffffff;
+    --text:#1f2430; --muted:#6b7280; --border:#dde3ef; --ok:#16a34a; --err:#dc2626;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:'Segoe UI', Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding:24px 12px}
+  .wrap{max-width:860px; margin:0 auto}
+  header.top{background:linear-gradient(135deg,#2b5aed,#6d3bf5); color:#fff; border-radius:16px; padding:36px 32px; margin-bottom:24px}
+  header.top h1{font-size:26px; margin-bottom:8px}
+  header.top p{opacity:.9; font-size:15px}
+  .progress{background:#fff; border-radius:12px; padding:12px 16px; margin-bottom:20px; box-shadow:0 2px 8px rgba(30,40,80,.06)}
+  .progress-bar{height:8px; background:var(--border); border-radius:6px; overflow:hidden; margin-top:6px}
+  .progress-fill{height:100%; width:0; background:var(--primary); border-radius:6px; transition:width .3s}
+  .progress small{color:var(--muted)}
+  form{display:flex; flex-direction:column; gap:16px}
+  fieldset{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; box-shadow:0 2px 8px rgba(30,40,80,.05)}
+  legend{font-weight:700; font-size:17px; padding:0 8px; color:var(--primary)}
+  .hint{font-size:13px; color:var(--muted); margin-bottom:12px}
+  label{display:block; font-size:14px; font-weight:600; margin:12px 0 4px}
+  label .opt{color:var(--muted); font-weight:400}
+  input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number], input[type=date], select, textarea{
+    width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:10px; font-size:14px; font-family:inherit; background:#fff; transition:border-color .2s
+  }
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--primary)}
+  textarea{min-height:84px; resize:vertical}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px}
+  .checks{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:6px}
+  .checks label{display:flex; align-items:center; gap:7px; font-weight:400; margin:0; font-size:14px; cursor:pointer}
+  .checks input{width:17px; height:17px; accent-color:var(--primary)}
+  .required::after{content:" *"; color:var(--err)}
+  .actions{display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end}
+  button{background:var(--primary); color:#fff; border:none; border-radius:10px; padding:13px 30px; font-size:15px; font-weight:600; cursor:pointer; transition:background .2s}
+  button:hover{background:var(--primary-dark)}
+  button:disabled{opacity:.6; cursor:not-allowed}
+  .btn-ghost{background:#fff; color:var(--primary); border:1.5px solid var(--primary)}
+  .btn-ghost:hover{background:#eef2ff}
+  .status{border-radius:10px; padding:12px 16px; font-size:14px; display:none; margin-top:14px}
+  .status.ok{background:#e8f8ee; color:var(--ok); display:block}
+  .status.err{background:#fdeaea; color:var(--err); display:block}
+  .field-err{border-color:var(--err) !important}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:24px}
+  @media(max-width:640px){ .row,.row3{grid-template-columns:1fr} header.top{padding:26px 20px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Бриф на разработку корпоративного сайта</h1>
+    <p>Заполните опросник — результаты автоматически придут на почту менеджеру проекта. Поля со звёздочкой обязательны.</p>
+  </header>
+
+  <div class="progress">
+    <small>Заполнено: <span id="pct">0</span>%</small>
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+  </div>
+
+  <form id="brief" novalidate>
+
+    <fieldset>
+      <legend>1. Контактные данные</legend>
+      <div class="row">
+        <div><label class="required">Ваше имя</label><input type="text" name="Имя" required></div>
+        <div><label class="required">Компания</label><input type="text" name="Компания" required></div>
+      </div>
+      <div class="row">
+        <div><label class="required">E-mail для связи</label><input type="email" name="E-mail" required></div>
+        <div><label class="required">Телефон</label><input type="tel" name="Телефон" required placeholder="+7 (___) ___-__-__"></div>
+      </div>
+      <label>Сайт / соцсети компании <span class="opt">(если есть)</span></label>
+      <input type="url" name="Ссылка на текущие ресурсы" placeholder="https://">
+    </fieldset>
+
+    <fieldset>
+      <legend>2. О компании</legend>
+      <label class="required">Сфера деятельности и ключевые направления</label>
+      <textarea name="Сфера деятельности" required></textarea>
+      <label>Миссия, ценности, УТП (чем отличаетесь от конкурентов)</label>
+      <textarea name="Миссия и УТП"></textarea>
+      <div class="row">
+        <div><label>География работы</label><input type="text" name="География" placeholder="РФ, СНГ, экспорт…"></div>
+        <div><label>Офисы / производства</label><input type="text" name="Офисы и производства" placeholder="сколько и где"></div>
+      </div>
+      <label>Есть ли брендбук, гайдлайны, логотип в исходниках?</label>
+      <div class="checks">
+        <label><input type="radio" name="Брендбук" value="Да, предоставим"> Да, предоставим</label>
+        <label><input type="radio" name="Брендбук" value="Частично"> Частично</label>
+        <label><input type="radio" name="Брендбук" value="Нет, нужно разработать"> Нет, нужно разработать</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Цели сайта и KPI</legend>
+      <label class="required">Главная цель сайта</label>
+      <div class="checks">
+        <label><input type="checkbox" name="Цели" value="Лидогенерация (заявки, КП)"> Лидогенерация</label>
+        <label><input type="checkbox" name="Цели" value="Презентация бренда и экспертности"> Презентация бренда</label>
+        <label><input type="checkbox" name="Цели" value="HR-бренд и вакансии"> HR-бренд</label>
+        <label><input type="checkbox" name="Цели" value="Работа с партнёрами"> Партнёры</label>
+        <label><input type="checkbox" name="Цели" value="Пресс-центр / PR"> PR и пресс-центр</label>
+        <label><input type="checkbox" name="Цели" value="Другое"> Другое</label>
+      </div>
+      <label>KPI на 3–6 месяцев после запуска (цифры)</label>
+      <textarea name="KPI" placeholder="Например: не менее 30 заявок в месяц, конверсия не ниже 2%"></textarea>
+      <label>Что важнее при разработке (расставьте приоритеты)</label>
+      <div class="row3">
+        <div><label>Скорость запуска <span class="opt">(1–10)</span></label><input type="number" name="Приоритет: скорость" min="1" max="10"></div>
+        <div><label>Функциональность <span class="opt">(1–10)</span></label><input type="number" name="Приоритет: функционал" min="1" max="10"></div>
+        <div><label>Дизайн <span class="opt">(1–10)</span></label><input type="number" name="Приоритет: дизайн" min="1" max="10"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Целевая аудитория и сценарии</legend>
+      <label>Основные сегменты аудитории</label>
+      <div class="checks">
+        <label><input type="checkbox" name="Аудитория" value="B2B-клиенты"> B2B-клиенты</label>
+        <label><input type="checkbox" name="Аудитория" value="B2G / госзаказчики"> B2G</label>
+        <label><input type="checkbox" name="Аудитория" value="Партнёры и дилеры"> Партнёры</label>
+        <label><input type="checkbox" name="Аудитория" value="Инвесторы"> Инвесторы</label>
+        <label><input type="checkbox" name="Аудитория" value="СМИ"> СМИ</label>
+        <label><input type="checkbox" name="Аудитория" value="Соискатели"> Соискатели</label>
+      </div>
+      <label>Ключевые задачи пользователя на сайте</label>
+      <textarea name="Задачи пользователя" placeholder="Найти услугу, запросить КП, скачать сертификаты, отправить резюме…"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Структура сайта</legend>
+      <label>Обязательные разделы</label>
+      <div class="checks">
+        <label><input type="checkbox" name="Разделы" value="Главная"> Главная</label>
+        <label><input type="checkbox" name="Разделы" value="О компании"> О компании</label>
+        <label><input type="checkbox" name="Разделы" value="Услуги / Направления"> Услуги</label>
+        <label><input type="checkbox" name="Разделы" value="Кейсы / Проекты"> Кейсы</label>
+        <label><input type="checkbox" name="Разделы" value="Сертификаты и лицензии"> Сертификаты</label>
+        <label><input type="checkbox" name="Разделы" value="Контакты"> Контакты</label>
+        <label><input type="checkbox" name="Разделы" value="Вакансии"> Вакансии</label>
+        <label><input type="checkbox" name="Разделы" value="Пресс-центр / Новости"> Пресс-центр</label>
+        <label><input type="checkbox" name="Разделы" value="Инвесторам"> Инвесторам</label>
+        <label><input type="checkbox" name="Разделы" value="Личный кабинет"> Личный кабинет</label>
+      </div>
+      <label>Дополнительные страницы и пожелания к структуре</label>
+      <textarea name="Дополнительная структура"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. Функционал и интеграции</legend>
+      <label>Нужные функции</label>
+      <div class="checks">
+        <label><input type="checkbox" name="Функции" value="Форма заявки / запроса КП"> Форма заявки / КП</label>
+        <label><input type="checkbox" name="Функции" value="Обратный звонок"> Обратный звонок</label>
+        <label><input type="checkbox" name="Функции" value="Подписка на рассылку"> Рассылка</label>
+        <label><input type="checkbox" name="Функции" value="Форма отклика с загрузкой резюме"> Отклик / резюме</label>
+        <label><input type="checkbox" name="Функции" value="Загрузка файлов (ТЗ, чертежи)"> Загрузка файлов</label>
+        <label><input type="checkbox" name="Функции" value="Калькулятор стоимости"> Калькулятор</label>
+        <label><input type="checkbox" name="Функции" value="Поиск по сайту"> Поиск</label>
+        <label><input type="checkbox" name="Функции" value="Онлайн-запись / календарь"> Онлайн-запись</label>
+        <label><input type="checkbox" name="Функции" value="Мультиязычность"> Мультиязычность</label>
+        <label><input type="checkbox" name="Функции" value="Версии для разных городов / регионов"> Мультирегиональность</label>
+      </div>
+      <label>Интеграции</label>
+      <div class="checks">
+        <label><input type="checkbox" name="Интеграции" value="CRM (Bitrix24, amoCRM и др.)"> CRM</label>
+        <label><input type="checkbox" name="Интеграции" value="Яндекс Метрика / GA"> Аналитика</label>
+        <label><input type="checkbox" name="Интеграции" value="Чат-виджет"> Чат-виджет</label>
+        <label><input type="checkbox" name="Интеграции" value="Телефония"> Телефония</label>
+        <label><input type="checkbox" name="Интеграции" value="1С / учётные системы"> 1С</label>
+        <label><input type="checkbox" name="Интеграции" value="Другое"> Другое</label>
+      </div>
+      <div class="row">
+        <div><label>Уточнение по интеграциям (какая CRM и т.п.)</label><input type="text" name="Уточнение по интеграциям"></div>
+        <div><label>Личный кабинет нужен?</label>
+          <select name="Личный кабинет">
+            <option value="Не нужен">Не нужен</option>
+            <option value="Для клиентов">Для клиентов</option>
+            <option value="Для партнёров">Для партнёров</option>
+            <option value="Для сотрудников">Для сотрудников</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. Дизайн</legend>
+      <label>Предпочтительный стиль</label>
+      <select name="Стиль">
+        <option value="Строгий корпоративный">Строгий корпоративный</option>
+        <option value="Минимализм">Минимализм</option>
+        <option value="Технологичный / инновационный">Технологичный</option>
+        <option value="Индустриальный">Индустриальный</option>
+        <option value="Тёплый и дружелюбный">Тёплый и дружелюбный</option>
+        <option value="На усмотрение дизайнера">На усмотрение дизайнера</option>
+      </select>
+      <label>Референсы: сайты, которые нравятся (с пояснением, что именно)</label>
+      <textarea name="Референсы" placeholder="https://… — нравится подача кейсов"></textarea>
+      <div class="row">
+        <div><label>Фирменные цвета (коды или описание)</label><input type="text" name="Цвета" placeholder="#2b5aed, синий и белый"></div>
+        <div><label>Тон коммуникации</label>
+          <select name="Тон">
+            <option value="Официальный">Официальный</option>
+            <option value="Экспертный">Экспертный</option>
+            <option value="Дружелюбный">Дружелюбный</option>
+          </select>
+        </div>
+      </div>
+      <label>Фото и видео есть в наличии?</label>
+      <div class="checks">
+        <label><input type="radio" name="Медиаматериалы" value="Да, все материалы готовы"> Да, готовы</label>
+        <label><input type="radio" name="Медиаматериалы" value="Частично"> Частично</label>
+        <label><input type="radio" name="Медиаматериалы" value="Нет, нужна съёмка или стоки"> Нет, нужна съёмка</label>
+      </div>
+      <label>Допустимы ли анимации и эффекты?</label>
+      <div class="checks">
+        <label><input type="radio" name="Анимации" value="Минимальные (ховеры)"> Минимальные</label>
+        <label><input type="radio" name="Анимации" value="Умеренные (параллакс, переходы)"> Умеренные</label>
+        <label><input type="radio" name="Анимации" value="Сложные (3D, WebGL)"> Сложные</label>
+        <label><input type="radio" name="Анимации" value="Без анимаций"> Без анимаций</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>8. Контент</legend>
+      <label>Кто готовит тексты?</label>
+      <div class="checks">
+        <label><input type="radio" name="Тексты" value="Заказчик"> Заказчик</label>
+        <label><input type="radio" name="Тексты" value="Подрядчик"> Подрядчик</label>
+        <label><input type="radio" name="Тексты" value="Совместно"> Совместно</label>
+      </div>
+      <label>Примерный объём контента</label>
+      <input type="text" name="Объём контента" placeholder="около 10 страниц, 5 кейсов, 2 лонгрида…">
+      <label>Требования к SEO</label>
+      <div class="checks">
+        <label><input type="checkbox" name="SEO" value="Семантическое ядро"> Семантическое ядро</label>
+        <label><input type="checkbox" name="SEO" value="SEO-тексты"> SEO-тексты</label>
+        <label><input type="checkbox" name="SEO" value="Микроразметка Schema.org"> Микроразметка</label>
+        <label><input type="checkbox" name="SEO" value="Перенос позиций со старого сайта (редиректы)"> Редиректы</label>
+      </div>
+      <label>Список документов для публикации (сертификаты, отчёты)</label>
+      <textarea name="Документы"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>9. Технические требования</legend>
+      <div class="row">
+        <div><label>CMS / платформа</label>
+          <select name="CMS">
+            <option value="Нет предпочтений">Нет предпочтений</option>
+            <option value="Bitrix">Bitrix</option>
+            <option value="WordPress">WordPress</option>
+            <option value="Tilda">Tilda</option>
+            <option value="Самописное решение">Самописное решение</option>
+          </select>
+        </div>
+        <div><label>Хостинг и домен</label>
+          <select name="Хостинг">
+            <option value="Уже есть">Уже есть</option>
+            <option value="Нужно подобрать">Нужно подобрать</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label>Целевой PageSpeed <span class="opt">(по умолчанию 90)</span></label><input type="number" name="PageSpeed" min="50" max="100" value="90"></div>
+        <div><label>Требования безопасности</label>
+          <select name="Безопасность">
+            <option value="Базовые (HTTPS, защита форм)">Базовые</option>
+            <option value="Расширенные (152-ФЗ, аудит)">Расширенные / 152-ФЗ</option>
+            <option value="Особые требования ИБ">Особые требования ИБ</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>10. Поддержка и процессы</legend>
+      <div class="row">
+        <div><label>Кто будет управлять контентом</label><input type="text" name="Управление контентом" placeholder="маркетолог, администратор…"></div>
+        <div><label>Поддержка после запуска</label>
+          <select name="Поддержка">
+            <option value="Нужна (обновления, бэкапы, мониторинг)">Нужна</option>
+            <option value="Не нужна">Не нужна</option>
+            <option value="Обсудим отдельно">Обсудим отдельно</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label>Ориентировочный бюджет, ₽</label><input type="text" name="Бюджет" placeholder="например, 500 000 – 1 500 000"></div>
+        <div><label>Желаемая дата запуска</label><input type="date" name="Дата запуска"></div>
+      </div>
+      <label>Комментарии, особые пожелания и ограничения</label>
+      <textarea name="Комментарии" placeholder="Только российские сервисы, запрет сторонних скриптов и т.п."></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>11. Согласие</legend>
+      <div class="checks">
+        <label><input type="checkbox" name="Согласие" value="Да, согласен на обработку персональных данных" required id="consent"> Согласен на обработку персональных данных *</label>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="btn-ghost" onclick="document.getElementById('brief').reset(); updateProgress();">Очистить</button>
+      <button type="submit" id="submitBtn">Отправить бриф на почту</button>
+    </div>
+
+    <div class="status" id="status"></div>
+  </form>
+
+  <footer>Корпоративный бриф · данные передаются по защищённому соединению</footer>
+</div>
+
+<script>
+// === НАСТРОЙКА: укажите сюда e-mail, на который отправлять бриф ===
+const TARGET_EMAIL = "zaikindima763@gmail.com";
+
+const form = document.getElementById("brief");
+const statusBox = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+const allInputs = form.querySelectorAll("input, select, textarea");
+
+function updateProgress(){
+  let filled = 0, total = 0;
+  allInputs.forEach(el => {
+    if (el.type === "checkbox" && el.name === "Согласие") return;
+    total++;
+    if (el.type === "checkbox" || el.type === "radio"){
+      // считаем группу заполненной, если отмечен хотя бы один её элемент
+      const group = form.querySelectorAll(`[name="${el.name}"]`);
+      if ([...group].some(g => g.checked)) filled++;
+    } else if (el.value && el.value.trim() !== "") filled++;
+  });
+  const pct = total ? Math.min(100, Math.round(filled/total*100)) : 0;
+  document.getElementById("pct").textContent = pct;
+  document.getElementById("pfill").style.width = pct + "%";
+}
+form.addEventListener("input", updateProgress);
+updateProgress();
+
+function showStatus(msg, ok){
+  statusBox.textContent = msg;
+  statusBox.className = "status " + (ok ? "ok" : "err");
+}
+
+form.addEventListener("submit", async function(e){
+  e.preventDefault();
+  showStatus("");
+
+  // валидация обязательных полей
+  let valid = true, firstBad = null;
+  form.querySelectorAll("[required]").forEach(el => {
+    el.classList.remove("field-err");
+    const isEmpty = (el.type === "checkbox") ? !el.checked : !el.value.trim();
+    if (isEmpty){ valid = false; el.classList.add("field-err"); if(!firstBad) firstBad = el; }
+  });
+  if (!valid){
+    showStatus("Пожалуйста, заполните обязательные поля (выделены красным).", false);
+    firstBad.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+
+  // сбор данных
+  const data = { _subject: "Бриф на разработку корпоративного сайта — " + form.elements["Компания"].value,
+                 _template: "table" };
+  // радиокнопки и текстовые поля
+  new FormData(form).forEach((v, k) => {
+    if (k === "Согласие") return;
+    data[k] = (k in data && k !== "_subject" && k !== "_template") ? data[k] + " | " + v : v;
+  });
+  // чекбоксы (множественный выбор)
+  const groups = {};
+  form.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    if (cb.name === "Согласие") return;
+    if (cb.checked){ (groups[cb.name] = groups[cb.name] || []).push(cb.value); }
+  });
+  Object.keys(groups).forEach(k => { if (!data[k]) data[k] = groups[k].join(", "); });
+  if (groups["Согласие"]) data["Согласие"] = groups["Согласие"].join(", ");
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Отправка…";
+
+  try{
+    const res = await fetch("https://formsubmit.co/ajax/" + TARGET_EMAIL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error("Ошибка отправки");
+    showStatus("✔ Бриф успешно отправлен! Мы свяжемся с вами в ближайшее время.", true);
+    updateProgress();
+  } catch(err){
+    // резервный вариант: открытие почтового клиента
+    const body = Object.entries(data)
+      .filter(([k]) => !k.startsWith("_"))
+      .map(([k,v]) => k + ": " + v).join("\n");
+    const mailto = "mailto:" + TARGET_EMAIL + "?subject=" + encodeURIComponent(data._subject) + "&body=" + encodeURIComponent(body);
+    showStatus("Не удалось отправить автоматически. Открываем почтовый клиент — письмо с брифом будет готово к отправке.", false);
+    window.location.href = mailto;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Отправить бриф на почту";
+  }
+});
+</script>
+</body>
+</html>
